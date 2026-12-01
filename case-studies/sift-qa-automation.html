@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Case study: menutup gap QA SIFT dengan Playwright (E2E) + pytest (API) + GitHub Actions, dipisah fast checks dan nightly ask agar hemat kuota LLM." />
+    <title>CASE STUDY — SIFT QA AUTOMATION | HAYYAN.EXE</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080b18'/%3E%3Cpath d='M6 6h6v8h8V6h6v20h-6v-8h-8v8H6z' fill='%2300f0ff'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+    <style>
+        .cs-hero { padding-top: calc(var(--header-h) + 3rem); }
+        .cs-back { display: inline-block; margin-bottom: 1.6rem; font-size: .78rem; color: var(--cyan); text-decoration: none; }
+        .cs-back:hover { text-decoration: underline; }
+        .cs-lede { max-width: 760px; color: var(--muted); margin-top: 1rem; }
+        .cs-meta { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.8rem 0 2.4rem; }
+        .cs-meta span { border: 1px solid var(--border); background: var(--panel); padding: .45rem .8rem; font-size: .72rem; color: var(--text); }
+        .cs-section { padding-top: 2.6rem; }
+        .cs-h { font-family: var(--font-pixel); font-size: .85rem; color: var(--cyan); margin-bottom: 1rem; line-height: 1.7; }
+        .cs-body { max-width: 860px; color: var(--text); }
+        .cs-body p + p { margin-top: 1rem; }
+        .cs-body ul { margin: .8rem 0 0 1.2rem; color: var(--muted); }
+        .cs-body li { margin-bottom: .45rem; }
+        .cs-shot { width: 100%; max-width: 860px; border: 1px solid var(--border); display: block; margin-top: 1.5rem; }
+        .cs-table { width: 100%; max-width: 860px; border-collapse: collapse; margin-top: 1rem; font-size: .82rem; }
+        .cs-table th, .cs-table td { border: 1px solid var(--border); padding: .6rem .8rem; text-align: left; vertical-align: top; }
+        .cs-table th { color: var(--cyan); background: var(--panel); }
+        .cs-table td { color: var(--muted); }
+        .cs-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.6rem; padding-bottom: 3rem; }
+        .cs-en { margin-top: 1.4rem; border-left: 2px solid var(--magenta); padding-left: .9rem; color: var(--muted); font-size: .82rem; }
+    </style>
+</head>
+
+<body data-theme="dark">
+    <header class="header" id="header">
+        <nav class="nav container" aria-label="Navigasi case study">
+            <a href="../index.html" class="logo" aria-label="Kembali ke portfolio">HAYYAN<span>.EXE</span></a>
+            <div class="nav__tools">
+                <button class="tool-btn" id="lang-btn" type="button" aria-label="Ganti bahasa">ID</button>
+                <button class="tool-btn" id="theme-btn" type="button" aria-label="Ganti tema">☀</button>
+            </div>
+        </nav>
+    </header>
+
+    <main style="position:relative;z-index:1;">
+        <section class="section cs-hero">
+            <div class="container">
+                <a class="cs-back" href="../index.html#automation">← KEMBALI KE AUTOMATION</a>
+                <span class="eyebrow">CASE STUDY // 06</span>
+                <h1 class="sec-title">SIFT QA AUTOMATION</h1>
+                <p class="sec-sub cs-lede">Menutup gap QA pada SIFT: dari checklist manual dan nol test endpoint, menjadi suite Playwright (E2E) + pytest (API) yang jalan di GitHub Actions — dipisah agar tidak membakar kuota LLM.</p>
+                <div class="cs-en">
+                    <strong>EN —</strong> I turned SIFT's manual QA checklist into an automated suite: Playwright for end-to-end flows, pytest + httpx for the API, split into quota-safe "fast" checks on every push and LLM-dependent "ask" tests on a nightly schedule.
+                </div>
+                <div class="cs-meta">
+                    <span>ROLE: QA AUTOMATION ENGINEER</span>
+                    <span>PLAYWRIGHT · PYTEST · HTTPX · GITHUB ACTIONS</span>
+                    <span>26 TESTS · 2 CI JOBS</span>
+                    <span>2026</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section cs-section">
+            <div class="container">
+                <h2 class="cs-h">01 // MASALAH</h2>
+                <div class="cs-body">
+                    <p>README SIFT sendiri menyatakan batasannya: otomasi hanya mencakup <em>logika grafik</em> lewat <code>npm test</code>, sementara endpoint backend belum punya test otomatis. Verifikasi rilis bergantung pada <strong>checklist manual 18 langkah</strong> — lambat, mudah terlewat, dan tidak memberi sinyal saat ada regresi.</p>
+                    <p>Ada tiga risiko nyata: alur konfirmasi DML (yang menyentuh data) hanya dicek manual; isolasi akun sulit dibuktikan konsisten; dan tidak ada gerbang otomatis sebelum perubahan masuk <code>main</code>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section cs-section">
+            <div class="container">
+                <h2 class="cs-h">02 // PENDEKATAN</h2>
+                <div class="cs-body">
+                    <p>Saya memilih <strong>Playwright Python</strong> agar API dan UI memakai satu bahasa dengan pytest, lalu membagi suite berdasarkan biaya:</p>
+                    <ul>
+                        <li><strong>Fast checks (tanpa LLM).</strong> Health/OpenAPI contract, penolakan 401 tanpa token, validasi <code>/api/execute_confirmed</code>, login UI, upload CSV, konfirmasi <code>.sql</code> destruktif, responsive 390px, dan panel riwayat.</li>
+                        <li><strong>Ask checks (pakai LLM, nightly).</strong> SELECT→tabel+grafik dan DML→panel konfirmasi→batal. Diberi marker <code>@pytest.mark.ask</code> karena SIFT membatasi 15 pertanyaan/akun/hari.</li>
+                        <li><strong>Auth once.</strong> Login sekali lewat UI lalu simpan <code>storageState</code> Playwright; token API diambil via Supabase password grant (anon key publik, tanpa service role).</li>
+                        <li><strong>Aman by design.</strong> Test tidak pernah mengirim <code>confirm_destructive=true</code> dan tidak menekan "Izinkan Eksekusi" pada DML berdampak.</li>
+                    </ul>
+                    <img class="cs-shot" src="../assets/image/sift-qa-result.png" alt="Hasil query SELECT di SIFT dengan tabel dan grafik yang diverifikasi test E2E" />
+                </div>
+            </div>
+        </section>
+
+        <section class="section cs-section">
+            <div class="container">
+                <h2 class="cs-h">03 // STRUKTUR SUITE</h2>
+                <div class="cs-body">
+                    <table class="cs-table">
+                        <thead><tr><th>Area</th><th>Isi</th><th>Kenapa</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>tests/api</code></td><td>health, OpenAPI, 401, shape auth/quota, validasi SQL, ask</td><td>Kontrak backend &amp; keamanan tanpa browser, cepat.</td></tr>
+                            <tr><td><code>tests/e2e</code></td><td>Page Object (LoginPage, WorkspacePage), login, upload, responsive, riwayat, ask</td><td>Alur pengguna nyata di build produksi.</td></tr>
+                            <tr><td><code>tests/fixtures</code></td><td><code>penjualan_2026.csv</code>, <code>destructive.sql</code></td><td>Data aman + pemicu alur konfirmasi.</td></tr>
+                            <tr><td><code>.github/workflows/qa.yml</code></td><td>job <code>fast-checks</code> + job <code>ask-tests</code></td><td>Gerbang per push, nightly untuk yang mahal.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="section cs-section" id="report">
+            <div class="container">
+                <h2 class="cs-h">04 // HASIL &amp; METRIK</h2>
+                <div class="cs-body">
+                    <table class="cs-table">
+                        <thead><tr><th>Metrik</th><th>Sebelum</th><th>Sesudah</th></tr></thead>
+                        <tbody>
+                            <tr><td>Test otomatis</td><td>logika grafik saja</td><td><strong>26 test</strong> (22 fast + 4 ask)</td></tr>
+                            <tr><td>Sumber skenario</td><td>checklist manual 18 item</td><td>checklist → test otomatis alur inti</td></tr>
+                            <tr><td>Gerbang CI</td><td>tidak ada</td><td>2 job GitHub Actions</td></tr>
+                            <tr><td>Runtime fast suite</td><td>—</td><td>± 46 detik (lokal)</td></tr>
+                            <tr><td>Data destruktif dieksekusi</td><td>—</td><td><strong>0</strong> (selalu dibatalkan)</td></tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top:1rem;">Laporan test dihasilkan otomatis sebagai artifact CI (<code>pytest-html</code> + screenshot kegagalan Playwright), sehingga regresi bisa ditelusuri tanpa menjalankan ulang manual.</p>
+                    <img class="cs-shot" src="../assets/image/sift-qa-report.png" alt="Laporan pytest-html dengan 22 test fast hijau" />
+                </div>
+            </div>
+        </section>
+
+        <section class="section cs-section">
+            <div class="container">
+                <h2 class="cs-h">05 // BATASAN</h2>
+                <div class="cs-body">
+                    <p>Test <em>ask</em> bergantung pada keluaran LLM, jadi bisa flaky; itu sebabnya dipisah ke nightly dan tidak memblokir PR. Kuota 15/hari membuat saya sengaja membatasi jumlah pertanyaan per run. Suite ini juga menargetkan environment produksi, bukan build lokal, sehingga tidak menguji jalur database/role yang belum dipisah.</p>
+                </div>
+                <div class="cs-actions">
+                    <a class="btn btn--primary" href="https://github.com/hayyanjpg/SQL_Analysis/actions/workflows/qa.yml" target="_blank" rel="noopener">▶ CI RUNS</a>
+                    <a class="btn btn--ghost" href="https://github.com/hayyanjpg/SQL_Analysis/tree/main/tests" target="_blank" rel="noopener">⌘ LIHAT TESTS</a>
+                    <a class="btn btn--ghost" href="https://sql-analysis.vercel.app" target="_blank" rel="noopener">▶ LIVE DEMO</a>
+                    <a class="btn btn--ghost" href="../index.html#automation">← KEMBALI</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="../assets/js/main.js"></script>
+</body>
+
+</html>

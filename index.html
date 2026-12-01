@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description"
-        content="Hayyan Nashrulloh — AI Engineer &amp; Full-Stack Developer. Python, FastAPI, RAG, React, PostgreSQL. Lulusan Teknik Informatika Telkom University Purwokerto, IPK 3.59. Terbuka untuk peran entry-level &amp; Management Trainee." />
+        content="Hayyan Nashrulloh — AI Engineer &amp; Full-Stack Developer. Python, FastAPI, RAG, React, PostgreSQL, QA automation dengan Playwright &amp; pytest. Lulusan Teknik Informatika Telkom University Purwokerto, IPK 3.59. Terbuka untuk peran entry-level &amp; Management Trainee." />
     <meta name="theme-color" content="#080b18" />
     <title>HAYYAN.EXE — AI Engineer &amp; Full-Stack Developer</title>
 
@@ -49,6 +49,8 @@
                                 data-id="QUEST" data-en="QUEST">QUEST</span></a></li>
                     <li><a href="#projects" class="nav__link"><span class="nav__icon">▸</span><span
                                 data-id="PROYEK" data-en="PROJECTS">PROYEK</span></a></li>
+                    <li><a href="#automation" class="nav__link"><span class="nav__icon">⌘</span><span
+                                data-id="OTOMASI" data-en="AUTOMATION">OTOMASI</span></a></li>
                     <li><a href="#certificates" class="nav__link"><span class="nav__icon">★</span><span
                                 data-id="TROFI" data-en="TROPHIES">TROFI</span></a></li>
                     <li><a href="#contact" class="nav__link"><span class="nav__icon">✉</span><span
@@ -269,6 +271,18 @@
                         <div class="bar" data-level="3"></div><span class="skill__level">LVL 3</span></div>
                     <div class="skill reveal"><span class="skill__icon">⑂</span><span class="skill__name">GIT</span>
                         <div class="bar" data-level="3"></div><span class="skill__level">LVL 3</span></div>
+                    <div class="skill reveal"><span class="skill__icon">◆</span><span
+                            class="skill__name">PLAYWRIGHT</span>
+                        <div class="bar" data-level="4"></div><span class="skill__level">LVL 4</span></div>
+                    <div class="skill reveal"><span class="skill__icon">✔</span><span
+                            class="skill__name">PYTEST</span>
+                        <div class="bar" data-level="4"></div><span class="skill__level">LVL 4</span></div>
+                    <div class="skill reveal"><span class="skill__icon">⇄</span><span
+                            class="skill__name">API TESTING</span>
+                        <div class="bar" data-level="4"></div><span class="skill__level">LVL 4</span></div>
+                    <div class="skill reveal"><span class="skill__icon">∞</span><span
+                            class="skill__name">GITHUB ACTIONS</span>
+                        <div class="bar" data-level="3"></div><span class="skill__level">LVL 3</span></div>
                     <div class="skill skill--epic reveal"><span class="skill__icon">☼</span><span
                             class="skill__name">AI-ASSISTED DEV</span>
                         <div class="bar" data-level="5"></div><span class="skill__level">LVL 5 // EPIC</span></div>
@@ -453,11 +467,98 @@
             </div>
         </section>
 
+        <!-- ============ AUTOMATION ============ -->
+        <section class="section" id="automation">
+            <div class="container">
+                <div class="sec-head reveal">
+                    <span class="eyebrow">QA LAB // 05</span>
+                    <h2 class="sec-title" data-id="OTOMASI QA" data-en="QA AUTOMATION">OTOMASI QA</h2>
+                    <p class="sec-sub"
+                        data-id="DARI CHECKLIST MANUAL KE TEST YANG JALAN SENDIRI DI CI"
+                        data-en="FROM MANUAL CHECKLISTS TO TESTS THAT RUN THEMSELVES IN CI">DARI CHECKLIST MANUAL KE TEST
+                        YANG JALAN SENDIRI DI CI</p>
+                </div>
+
+                <div class="projects__grid">
+                    <article class="project reveal">
+                        <div class="project__screen">
+                            <img src="assets/image/sift-qa-result.png"
+                                alt="Hasil query SELECT di SIFT dengan tabel dan grafik yang diverifikasi otomatis"
+                                loading="lazy" decoding="async" onerror="this.style.display='none'" />
+                            <span class="project__live">● CI READY</span>
+                        </div>
+                        <div class="project__body">
+                            <div class="project__id">BUILD 004 // QA ENGINEERING</div>
+                            <h3 class="project__title">SIFT QA AUTOMATION</h3>
+                            <p class="project__desc"
+                                data-id="Suite Playwright + pytest untuk SIFT: login, upload dataset, konfirmasi DML yang aman, kontrak API, dan alur tanya→tabel→grafik. Fast checks jalan tiap push; test yang pakai LLM dijadwalkan nightly supaya hemat kuota."
+                                data-en="A Playwright + pytest suite for SIFT: login, dataset upload, safe DML confirmation, API contracts, and the ask→table→chart flow. Fast checks run on every push; LLM-dependent tests are scheduled nightly to protect quota.">
+                                Suite Playwright + pytest untuk SIFT: login, upload dataset, konfirmasi DML yang aman,
+                                kontrak API, dan alur tanya→tabel→grafik. Fast checks jalan tiap push; test yang pakai LLM
+                                dijadwalkan nightly supaya hemat kuota.
+                            </p>
+                            <div class="tags"><span>Playwright</span><span>pytest</span><span>httpx</span><span>Page
+                                    Object</span><span>GitHub Actions</span><span>Supabase Auth</span></div>
+                            <div class="project__metrics">
+                                <span><b>26</b> <span data-id="TEST OTOMATIS" data-en="AUTOMATED TESTS">TEST
+                                        OTOMATIS</span></span>
+                                <span><b>2</b> <span data-id="JOB CI" data-en="CI JOBS">JOB CI</span></span>
+                                <span><b>0</b> <span data-id="DATA DESTRUKTIF" data-en="DESTRUCTIVE WRITES">DATA
+                                        DESTRUKTIF</span></span>
+                            </div>
+                            <div class="btn-row project__actions">
+                                <a href="case-studies/sift-qa-automation.html"
+                                    class="btn btn--primary btn--sm"><span data-id="▶ CASE STUDY"
+                                        data-en="▶ CASE STUDY">▶ CASE STUDY</span></a>
+                                <a href="https://github.com/hayyanjpg/SQL_Analysis/tree/main/tests" target="_blank"
+                                    rel="noopener" class="btn btn--ghost btn--sm"><span data-id="⌘ TESTS"
+                                        data-en="⌘ TESTS">⌘ TESTS</span></a>
+                                <a href="https://github.com/hayyanjpg/SQL_Analysis/actions/workflows/qa.yml"
+                                    target="_blank" rel="noopener" class="btn btn--ghost btn--sm"><span data-id="▶ CI"
+                                        data-en="▶ CI">▶ CI</span></a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project reveal">
+                        <div class="project__screen">
+                            <img src="assets/image/sift-qa-report.png"
+                                alt="Laporan pytest-html menampilkan 22 test cepat berstatus pass"
+                                loading="lazy" decoding="async" onerror="this.style.display='none'" />
+                            <span class="project__live">● REPORT</span>
+                        </div>
+                        <div class="project__body">
+                            <div class="project__id">QA PLAYBOOK // CI POLICY</div>
+                            <h3 class="project__title" data-id="STRATEGI TEST" data-en="TEST STRATEGY">STRATEGI TEST</h3>
+                            <p class="project__desc"
+                                data-id="Pemisahan dua jalur: 22 test cepat tanpa LLM untuk gerbang PR, dan 4 test ask berbasis LLM untuk jadwal malam. Token login disimpan sekali per session; fixture aman dipakai ulang; screenshot kegagalan otomatis jadi artifact."
+                                data-en="Two lanes: 22 fast, LLM-free tests as a PR gate, and 4 LLM ask tests on a nightly schedule. Login is stored once per session, safe fixtures are reused, and failure screenshots become CI artifacts.">
+                                Pemisahan dua jalur: 22 test cepat tanpa LLM untuk gerbang PR, dan 4 test ask berbasis LLM
+                                untuk jadwal malam. Token login disimpan sekali per session; fixture aman dipakai ulang;
+                                screenshot kegagalan otomatis jadi artifact.
+                            </p>
+                            <div class="tags"><span>pytest-html</span><span>storageState</span><span>fixtures</span><span>cron</span><span>artifacts</span></div>
+                            <div class="project__metrics">
+                                <span><b>22</b> <span data-id="FAST" data-en="FAST">FAST</span></span>
+                                <span><b>4</b> <span data-id="ASK / NIGHTLY" data-en="ASK / NIGHTLY">ASK / NIGHTLY</span></span>
+                                <span><b>~46s</b> <span data-id="RUNTIME" data-en="RUNTIME">RUNTIME</span></span>
+                            </div>
+                            <div class="btn-row project__actions">
+                                <a href="case-studies/sift-qa-automation.html#report"
+                                    class="btn btn--ghost btn--sm"><span data-id="◫ LAPORAN"
+                                        data-en="◫ REPORT">◫ LAPORAN</span></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <!-- ============ CERTIFICATES ============ -->
         <section class="section" id="certificates">
             <div class="container">
                 <div class="sec-head reveal">
-                    <span class="eyebrow">TROPHY ROOM // 05</span>
+                    <span class="eyebrow">TROPHY ROOM // 06</span>
                     <h2 class="sec-title" data-id="SERTIFIKAT" data-en="CERTIFICATES">SERTIFIKAT</h2>
                     <p class="sec-sub" data-id="BUKTI KOMPETENSI TERVERIFIKASI"
                         data-en="VERIFIED PROOF OF COMPETENCE">BUKTI KOMPETENSI TERVERIFIKASI</p>
@@ -512,7 +613,7 @@
         <section class="section" id="contact">
             <div class="container">
                 <div class="sec-head reveal">
-                    <span class="eyebrow">NEW GAME // 06</span>
+                    <span class="eyebrow">NEW GAME // 07</span>
                     <h2 class="sec-title" data-id="MARI TERHUBUNG!" data-en="LET'S CONNECT!">MARI TERHUBUNG!</h2>
                     <p class="sec-sub"
                         data-id="TERBUKA UNTUK DISKUSI, KOLABORASI, DAN PELUANG BARU"
@@ -593,6 +694,7 @@
                 <div class="footer__title" data-id="LAINNYA" data-en="MORE">LAINNYA</div>
                 <div class="footer__links">
                     <a href="#projects" data-id="PROYEK" data-en="PROJECTS">PROYEK</a>
+                    <a href="#automation" data-id="OTOMASI" data-en="AUTOMATION">OTOMASI</a>
                     <a href="#certificates" data-id="SERTIFIKAT" data-en="CERTIFICATES">SERTIFIKAT</a>
                     <a href="notes/engineering.html" data-id="CATATAN" data-en="NOTES">CATATAN</a>
                     <a href="#contact" data-id="KONTAK" data-en="CONTACT">KONTAK</a>
