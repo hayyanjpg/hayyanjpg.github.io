@@ -62,6 +62,25 @@
             const translated = el.getAttribute(lang === 'id' ? 'data-id' : 'data-en');
             if (translated !== null) el.textContent = translated;
         });
+        [
+            ['data-alt-id', 'data-alt-en', 'alt'],
+            ['data-aria-id', 'data-aria-en', 'aria-label'],
+            ['data-title-id', 'data-title-en', 'title']
+        ].forEach(([idAttr, enAttr, target]) => {
+            $$(`[${idAttr}]`).forEach((el) => {
+                const translated = el.getAttribute(lang === 'id' ? idAttr : enAttr);
+                if (translated !== null) el.setAttribute(target, translated);
+            });
+        });
+        $$('[data-desc-id]').forEach((el) => {
+            const translated = el.getAttribute(lang === 'id' ? 'data-desc-id' : 'data-desc-en');
+            if (translated !== null) el.setAttribute('content', translated);
+        });
+        const docTitle = $('title[data-doc-id]');
+        if (docTitle) {
+            const translated = docTitle.getAttribute(lang === 'id' ? 'data-doc-id' : 'data-doc-en');
+            if (translated !== null) docTitle.textContent = translated;
+        }
         startTypewriter();
     }
 

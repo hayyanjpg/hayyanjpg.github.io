@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Case study: menutup gap QA SIFT dengan Playwright (E2E) + pytest (API) + GitHub Actions, dipisah fast checks dan nightly ask agar hemat kuota LLM." />
-    <title>CASE STUDY — SIFT QA AUTOMATION | HAYYAN.EXE</title>
+    <meta name="description" data-desc-id="Case study: menutup gap QA SIFT dengan Playwright (E2E) + pytest (API) + GitHub Actions, dipisah fast checks dan nightly ask agar hemat kuota LLM." data-desc-en="Case study: closing SIFT's QA gap with Playwright (E2E) + pytest (API) + GitHub Actions, split into quota-safe fast checks and nightly ask tests." content="Case study: menutup gap QA SIFT dengan Playwright (E2E) + pytest (API) + GitHub Actions, dipisah fast checks dan nightly ask agar hemat kuota LLM." />
+    <title data-doc-id="CASE STUDY — SIFT QA AUTOMATION | HAYYAN.EXE" data-doc-en="CASE STUDY — SIFT QA AUTOMATION | HAYYAN.EXE">CASE STUDY — SIFT QA AUTOMATION | HAYYAN.EXE</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080b18'/%3E%3Cpath d='M6 6h6v8h8V6h6v20h-6v-8h-8v8H6z' fill='%2300f0ff'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -36,11 +36,11 @@
 
 <body data-theme="dark">
     <header class="header" id="header">
-        <nav class="nav container" aria-label="Navigasi case study">
-            <a href="../index.html" class="logo" aria-label="Kembali ke portfolio">HAYYAN<span>.EXE</span></a>
+        <nav class="nav container" aria-label="Navigasi case study" data-aria-id="Navigasi case study" data-aria-en="Case study navigation">
+            <a href="../index.html" class="logo" aria-label="Kembali ke portfolio" data-aria-id="Kembali ke portfolio" data-aria-en="Back to portfolio">HAYYAN<span>.EXE</span></a>
             <div class="nav__tools">
-                <button class="tool-btn" id="lang-btn" type="button" aria-label="Ganti bahasa">ID</button>
-                <button class="tool-btn" id="theme-btn" type="button" aria-label="Ganti tema">☀</button>
+                <button class="tool-btn" id="lang-btn" type="button" aria-label="Ganti bahasa" data-aria-id="Ganti bahasa" data-aria-en="Switch language">ID</button>
+                <button class="tool-btn" id="theme-btn" type="button" aria-label="Ganti tema" data-aria-id="Ganti tema" data-aria-en="Switch theme">☀</button>
             </div>
         </nav>
     </header>
@@ -48,59 +48,59 @@
     <main style="position:relative;z-index:1;">
         <section class="section cs-hero">
             <div class="container">
-                <a class="cs-back" href="../index.html#automation">← KEMBALI KE AUTOMATION</a>
-                <span class="eyebrow">CASE STUDY // 06</span>
-                <h1 class="sec-title">SIFT QA AUTOMATION</h1>
-                <p class="sec-sub cs-lede">Menutup gap QA pada SIFT: dari checklist manual dan nol test endpoint, menjadi suite Playwright (E2E) + pytest (API) yang jalan di GitHub Actions — dipisah agar tidak membakar kuota LLM.</p>
+                <a class="cs-back" href="../index.html#automation" data-id="← KEMBALI KE AUTOMATION" data-en="← BACK TO AUTOMATION">← KEMBALI KE AUTOMATION</a>
+                <span class="eyebrow" data-id="CASE STUDY // 06" data-en="CASE STUDY // 06">CASE STUDY // 06</span>
+                <h1 class="sec-title" data-id="SIFT QA AUTOMATION" data-en="SIFT QA AUTOMATION">SIFT QA AUTOMATION</h1>
+                <p class="sec-sub cs-lede" data-id="Menutup gap QA pada SIFT: dari checklist manual dan nol test endpoint, menjadi suite Playwright (E2E) + pytest (API) yang jalan di GitHub Actions — dipisah agar tidak membakar kuota LLM." data-en="Closing SIFT's QA gap: from a manual checklist and zero endpoint tests to a Playwright (E2E) + pytest (API) suite running in GitHub Actions — split so it does not burn the LLM quota.">Menutup gap QA pada SIFT: dari checklist manual dan nol test endpoint, menjadi suite Playwright (E2E) + pytest (API) yang jalan di GitHub Actions — dipisah agar tidak membakar kuota LLM.</p>
                 <div class="cs-en">
-                    <strong>EN —</strong> I turned SIFT's manual QA checklist into an automated suite: Playwright for end-to-end flows, pytest + httpx for the API, split into quota-safe "fast" checks on every push and LLM-dependent "ask" tests on a nightly schedule.
+                    <strong data-id="RINGKASAN —" data-en="SUMMARY —">RINGKASAN —</strong> <span data-id="Saya mengubah checklist QA manual SIFT menjadi suite otomatis: Playwright untuk E2E, pytest + httpx untuk API, dibagi menjadi fast checks di tiap push dan ask tests malam hari." data-en="I turned SIFT's manual QA checklist into an automated suite: Playwright for E2E, pytest + httpx for the API, split into fast checks on every push and nightly ask tests.">Saya mengubah checklist QA manual SIFT menjadi suite otomatis: Playwright untuk E2E, pytest + httpx untuk API, dibagi menjadi fast checks di tiap push dan ask tests malam hari.</span>
                 </div>
                 <div class="cs-meta">
-                    <span>ROLE: QA AUTOMATION ENGINEER</span>
-                    <span>PLAYWRIGHT · PYTEST · HTTPX · GITHUB ACTIONS</span>
-                    <span>26 TESTS · 2 CI JOBS</span>
-                    <span>2026</span>
+                    <span data-id="ROLE: QA AUTOMATION ENGINEER" data-en="ROLE: QA AUTOMATION ENGINEER">ROLE: QA AUTOMATION ENGINEER</span>
+                    <span data-id="PLAYWRIGHT · PYTEST · HTTPX · GITHUB ACTIONS" data-en="PLAYWRIGHT · PYTEST · HTTPX · GITHUB ACTIONS">PLAYWRIGHT · PYTEST · HTTPX · GITHUB ACTIONS</span>
+                    <span data-id="26 TESTS · 2 CI JOBS" data-en="26 TESTS · 2 CI JOBS">26 TESTS · 2 CI JOBS</span>
+                    <span data-id="2026" data-en="2026">2026</span>
                 </div>
             </div>
         </section>
 
         <section class="section cs-section">
             <div class="container">
-                <h2 class="cs-h">01 // MASALAH</h2>
+                <h2 class="cs-h" data-id="01 // MASALAH" data-en="01 // PROBLEM">01 // MASALAH</h2>
                 <div class="cs-body">
-                    <p>README SIFT sendiri menyatakan batasannya: otomasi hanya mencakup <em>logika grafik</em> lewat <code>npm test</code>, sementara endpoint backend belum punya test otomatis. Verifikasi rilis bergantung pada <strong>checklist manual 18 langkah</strong> — lambat, mudah terlewat, dan tidak memberi sinyal saat ada regresi.</p>
-                    <p>Ada tiga risiko nyata: alur konfirmasi DML (yang menyentuh data) hanya dicek manual; isolasi akun sulit dibuktikan konsisten; dan tidak ada gerbang otomatis sebelum perubahan masuk <code>main</code>.</p>
+                    <p><span data-id="README SIFT sendiri menyatakan batasannya: otomasi hanya mencakup" data-en="SIFT's README states its limitation: automation only covers">README SIFT sendiri menyatakan batasannya: otomasi hanya mencakup</span> <em data-id="logika grafik" data-en="chart logic">logika grafik</em> <span data-id="lewat" data-en="via">lewat</span> <code>npm test</code><span data-id=", sementara endpoint backend belum punya test otomatis. Verifikasi rilis bergantung pada" data-en=", while backend endpoints had no automated tests. Release verification relied on an">, sementara endpoint backend belum punya test otomatis. Verifikasi rilis bergantung pada</span> <strong data-id="checklist manual 18 langkah" data-en="18-step manual checklist">checklist manual 18 langkah</strong><span data-id=" — lambat, mudah terlewat, dan tidak memberi sinyal saat ada regresi." data-en=" — slow, easy to miss, and gave no signal when regressions appeared."> — lambat, mudah terlewat, dan tidak memberi sinyal saat ada regresi.</span></p>
+                    <p><span data-id="Ada tiga risiko nyata: alur konfirmasi DML (yang menyentuh data) hanya dicek manual; isolasi akun sulit dibuktikan konsisten; dan tidak ada gerbang otomatis sebelum perubahan masuk" data-en="Three real risks: the DML confirmation flow (which touches data) was only checked manually; account isolation was hard to prove consistently; and there was no automated gate before changes reached">Ada tiga risiko nyata: alur konfirmasi DML (yang menyentuh data) hanya dicek manual; isolasi akun sulit dibuktikan konsisten; dan tidak ada gerbang otomatis sebelum perubahan masuk</span> <code>main</code><span data-id="." data-en=".">.</span></p>
                 </div>
             </div>
         </section>
 
         <section class="section cs-section">
             <div class="container">
-                <h2 class="cs-h">02 // PENDEKATAN</h2>
+                <h2 class="cs-h" data-id="02 // PENDEKATAN" data-en="02 // APPROACH">02 // PENDEKATAN</h2>
                 <div class="cs-body">
-                    <p>Saya memilih <strong>Playwright Python</strong> agar API dan UI memakai satu bahasa dengan pytest, lalu membagi suite berdasarkan biaya:</p>
+                    <p><span data-id="Saya memilih" data-en="I chose">Saya memilih</span> <strong data-id="Playwright Python" data-en="Playwright Python">Playwright Python</strong> <span data-id="agar API dan UI memakai satu bahasa dengan pytest, lalu membagi suite berdasarkan biaya:" data-en="so the API and UI share one language with pytest, then split the suite by cost:">agar API dan UI memakai satu bahasa dengan pytest, lalu membagi suite berdasarkan biaya:</span></p>
                     <ul>
-                        <li><strong>Fast checks (tanpa LLM).</strong> Health/OpenAPI contract, penolakan 401 tanpa token, validasi <code>/api/execute_confirmed</code>, login UI, upload CSV, konfirmasi <code>.sql</code> destruktif, responsive 390px, dan panel riwayat.</li>
-                        <li><strong>Ask checks (pakai LLM, nightly).</strong> SELECT→tabel+grafik dan DML→panel konfirmasi→batal. Diberi marker <code>@pytest.mark.ask</code> karena SIFT membatasi 15 pertanyaan/akun/hari.</li>
-                        <li><strong>Auth once.</strong> Login sekali lewat UI lalu simpan <code>storageState</code> Playwright; token API diambil via Supabase password grant (anon key publik, tanpa service role).</li>
-                        <li><strong>Aman by design.</strong> Test tidak pernah mengirim <code>confirm_destructive=true</code> dan tidak menekan "Izinkan Eksekusi" pada DML berdampak.</li>
+                        <li><strong data-id="Fast checks (tanpa LLM)." data-en="Fast checks (no LLM).">Fast checks (tanpa LLM).</strong> <span data-id="Health/OpenAPI contract, penolakan 401 tanpa token, validasi" data-en="Health/OpenAPI contract, 401 rejection without a token,">Health/OpenAPI contract, penolakan 401 tanpa token, validasi</span> <code>/api/execute_confirmed</code><span data-id=", login UI, upload CSV, konfirmasi" data-en=", UI login, CSV upload, destructive">, login UI, upload CSV, konfirmasi</span> <code>.sql</code> <span data-id="destruktif, responsive 390px, dan panel riwayat." data-en="confirmation, 390px responsive, and the history panel.">destruktif, responsive 390px, dan panel riwayat.</span></li>
+                        <li><strong data-id="Ask checks (pakai LLM, nightly)." data-en="Ask checks (LLM, nightly).">Ask checks (pakai LLM, nightly).</strong> <span data-id="SELECT→tabel+grafik dan DML→panel konfirmasi→batal. Diberi marker" data-en="SELECT→table+chart and DML→confirmation panel→cancel. Marked">SELECT→tabel+grafik dan DML→panel konfirmasi→batal. Diberi marker</span> <code>@pytest.mark.ask</code> <span data-id="karena SIFT membatasi 15 pertanyaan/akun/hari." data-en="because SIFT limits 15 questions/account/day.">karena SIFT membatasi 15 pertanyaan/akun/hari.</span></li>
+                        <li><strong data-id="Auth once." data-en="Auth once.">Auth once.</strong> <span data-id="Login sekali lewat UI lalu simpan" data-en="Log in once through the UI, then save Playwright">Login sekali lewat UI lalu simpan</span> <code>storageState</code><span data-id=" Playwright; token API diambil via Supabase password grant (anon key publik, tanpa service role)." data-en="; the API token comes from the Supabase password grant (public anon key, no service role)."> Playwright; token API diambil via Supabase password grant (anon key publik, tanpa service role).</span></li>
+                        <li><strong data-id="Aman by design." data-en="Safe by design.">Aman by design.</strong> <span data-id="Test tidak pernah mengirim" data-en="The tests never send">Test tidak pernah mengirim</span> <code>confirm_destructive=true</code> <span data-id='dan tidak menekan "Izinkan Eksekusi" pada DML berdampak.' data-en='and never press "Izinkan Eksekusi" on impactful DML.'>dan tidak menekan "Izinkan Eksekusi" pada DML berdampak.</span></li>
                     </ul>
-                    <img class="cs-shot" src="../assets/image/sift-qa-result.png" alt="Hasil query SELECT di SIFT dengan tabel dan grafik yang diverifikasi test E2E" />
+                    <img class="cs-shot" src="../assets/image/sift-qa-result.png" alt="Hasil query SELECT di SIFT dengan tabel dan grafik yang diverifikasi test E2E" data-alt-id="Hasil query SELECT di SIFT dengan tabel dan grafik yang diverifikasi test E2E" data-alt-en="SELECT query result in SIFT with table and chart verified by E2E tests" />
                 </div>
             </div>
         </section>
 
         <section class="section cs-section">
             <div class="container">
-                <h2 class="cs-h">03 // STRUKTUR SUITE</h2>
+                <h2 class="cs-h" data-id="03 // STRUKTUR SUITE" data-en="03 // SUITE STRUCTURE">03 // STRUKTUR SUITE</h2>
                 <div class="cs-body">
                     <table class="cs-table">
-                        <thead><tr><th>Area</th><th>Isi</th><th>Kenapa</th></tr></thead>
+                        <thead><tr><th data-id="Area" data-en="Area">Area</th><th data-id="Isi" data-en="Contents">Isi</th><th data-id="Kenapa" data-en="Why">Kenapa</th></tr></thead>
                         <tbody>
-                            <tr><td><code>tests/api</code></td><td>health, OpenAPI, 401, shape auth/quota, validasi SQL, ask</td><td>Kontrak backend &amp; keamanan tanpa browser, cepat.</td></tr>
-                            <tr><td><code>tests/e2e</code></td><td>Page Object (LoginPage, WorkspacePage), login, upload, responsive, riwayat, ask</td><td>Alur pengguna nyata di build produksi.</td></tr>
-                            <tr><td><code>tests/fixtures</code></td><td><code>penjualan_2026.csv</code>, <code>destructive.sql</code></td><td>Data aman + pemicu alur konfirmasi.</td></tr>
-                            <tr><td><code>.github/workflows/qa.yml</code></td><td>job <code>fast-checks</code> + job <code>ask-tests</code></td><td>Gerbang per push, nightly untuk yang mahal.</td></tr>
+                            <tr><td><code>tests/api</code></td><td data-id="health, OpenAPI, 401, shape auth/quota, validasi SQL, ask" data-en="health, OpenAPI, 401, auth/quota shape, SQL validation, ask">health, OpenAPI, 401, shape auth/quota, validasi SQL, ask</td><td data-id="Kontrak backend &amp; keamanan tanpa browser, cepat." data-en="Backend contracts &amp; security without a browser, fast.">Kontrak backend &amp; keamanan tanpa browser, cepat.</td></tr>
+                            <tr><td><code>tests/e2e</code></td><td data-id="Page Object (LoginPage, WorkspacePage), login, upload, responsive, riwayat, ask" data-en="Page Objects (LoginPage, WorkspacePage), login, upload, responsive, history, ask">Page Object (LoginPage, WorkspacePage), login, upload, responsive, riwayat, ask</td><td data-id="Alur pengguna nyata di build produksi." data-en="Real user flows on the production build.">Alur pengguna nyata di build produksi.</td></tr>
+                            <tr><td><code>tests/fixtures</code></td><td><code>penjualan_2026.csv</code>, <code>destructive.sql</code></td><td data-id="Data aman + pemicu alur konfirmasi." data-en="Safe data + confirmation-flow trigger.">Data aman + pemicu alur konfirmasi.</td></tr>
+                            <tr><td><code>.github/workflows/qa.yml</code></td><td><span data-id="job" data-en="job">job</span> <code>fast-checks</code> <span data-id="+ job" data-en="+ job">+ job</span> <code>ask-tests</code></td><td data-id="Gerbang per push, nightly untuk yang mahal." data-en="Gate on every push, nightly for the expensive checks.">Gerbang per push, nightly untuk yang mahal.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -109,35 +109,35 @@
 
         <section class="section cs-section" id="report">
             <div class="container">
-                <h2 class="cs-h">04 // HASIL &amp; METRIK</h2>
+                <h2 class="cs-h" data-id="04 // HASIL &amp; METRIK" data-en="04 // RESULTS &amp; METRICS">04 // HASIL &amp; METRIK</h2>
                 <div class="cs-body">
                     <table class="cs-table">
-                        <thead><tr><th>Metrik</th><th>Sebelum</th><th>Sesudah</th></tr></thead>
+                        <thead><tr><th data-id="Metrik" data-en="Metric">Metrik</th><th data-id="Sebelum" data-en="Before">Sebelum</th><th data-id="Sesudah" data-en="After">Sesudah</th></tr></thead>
                         <tbody>
-                            <tr><td>Test otomatis</td><td>logika grafik saja</td><td><strong>26 test</strong> (22 fast + 4 ask)</td></tr>
-                            <tr><td>Sumber skenario</td><td>checklist manual 18 item</td><td>checklist → test otomatis alur inti</td></tr>
-                            <tr><td>Gerbang CI</td><td>tidak ada</td><td>2 job GitHub Actions</td></tr>
-                            <tr><td>Runtime fast suite</td><td>—</td><td>± 46 detik (lokal)</td></tr>
-                            <tr><td>Data destruktif dieksekusi</td><td>—</td><td><strong>0</strong> (selalu dibatalkan)</td></tr>
+                            <tr><td data-id="Test otomatis" data-en="Automated tests">Test otomatis</td><td data-id="logika grafik saja" data-en="chart logic only">logika grafik saja</td><td><strong data-id="26 test" data-en="26 tests">26 test</strong> <span data-id="(22 fast + 4 ask)" data-en="(22 fast + 4 ask)">(22 fast + 4 ask)</span></td></tr>
+                            <tr><td data-id="Sumber skenario" data-en="Scenario source">Sumber skenario</td><td data-id="checklist manual 18 item" data-en="18-item manual checklist">checklist manual 18 item</td><td data-id="checklist → test otomatis alur inti" data-en="checklist → automated core flows">checklist → test otomatis alur inti</td></tr>
+                            <tr><td data-id="Gerbang CI" data-en="CI gate">Gerbang CI</td><td data-id="tidak ada" data-en="none">tidak ada</td><td data-id="2 job GitHub Actions" data-en="2 GitHub Actions jobs">2 job GitHub Actions</td></tr>
+                            <tr><td data-id="Runtime fast suite" data-en="Fast suite runtime">Runtime fast suite</td><td>—</td><td data-id="± 46 detik (lokal)" data-en="~46 seconds (local)">± 46 detik (lokal)</td></tr>
+                            <tr><td data-id="Data destruktif dieksekusi" data-en="Destructive writes executed">Data destruktif dieksekusi</td><td>—</td><td><strong data-id="0" data-en="0">0</strong> <span data-id="(selalu dibatalkan)" data-en="(always cancelled)">(selalu dibatalkan)</span></td></tr>
                         </tbody>
                     </table>
-                    <p style="margin-top:1rem;">Laporan test dihasilkan otomatis sebagai artifact CI (<code>pytest-html</code> + screenshot kegagalan Playwright), sehingga regresi bisa ditelusuri tanpa menjalankan ulang manual.</p>
-                    <img class="cs-shot" src="../assets/image/sift-qa-report.png" alt="Laporan pytest-html dengan 22 test fast hijau" />
+                    <p style="margin-top:1rem;"><span data-id="Laporan test dihasilkan otomatis sebagai artifact CI (" data-en="Test reports are generated automatically as CI artifacts (">Laporan test dihasilkan otomatis sebagai artifact CI (</span><code>pytest-html</code><span data-id=" + screenshot kegagalan Playwright), sehingga regresi bisa ditelusuri tanpa menjalankan ulang manual." data-en=" + Playwright failure screenshots), so regressions can be traced without rerunning anything manually."> + screenshot kegagalan Playwright), sehingga regresi bisa ditelusuri tanpa menjalankan ulang manual.</span></p>
+                    <img class="cs-shot" src="../assets/image/sift-qa-report.png" alt="Laporan pytest-html dengan 22 test fast hijau" data-alt-id="Laporan pytest-html dengan 22 test fast hijau" data-alt-en="pytest-html report showing 22 green fast tests" />
                 </div>
             </div>
         </section>
 
         <section class="section cs-section">
             <div class="container">
-                <h2 class="cs-h">05 // BATASAN</h2>
+                <h2 class="cs-h" data-id="05 // BATASAN" data-en="05 // LIMITATIONS">05 // BATASAN</h2>
                 <div class="cs-body">
-                    <p>Test <em>ask</em> bergantung pada keluaran LLM, jadi bisa flaky; itu sebabnya dipisah ke nightly dan tidak memblokir PR. Kuota 15/hari membuat saya sengaja membatasi jumlah pertanyaan per run. Suite ini juga menargetkan environment produksi, bukan build lokal, sehingga tidak menguji jalur database/role yang belum dipisah.</p>
+                    <p><span data-id="Test " data-en="Ask ">Test </span><em data-id="ask" data-en="tests">ask</em><span data-id=" bergantung pada keluaran LLM, jadi bisa flaky; itu sebabnya dipisah ke nightly dan tidak memblokir PR. Kuota 15/hari membuat saya sengaja membatasi jumlah pertanyaan per run. Suite ini juga menargetkan environment produksi, bukan build lokal, sehingga tidak menguji jalur database/role yang belum dipisah." data-en=" depend on LLM output, so they can be flaky; that's why they run nightly and don't block PRs. The 15/day quota made me deliberately limit questions per run. The suite also targets production, not a local build, so it does not cover database/role paths that are not yet separated."> bergantung pada keluaran LLM, jadi bisa flaky; itu sebabnya dipisah ke nightly dan tidak memblokir PR. Kuota 15/hari membuat saya sengaja membatasi jumlah pertanyaan per run. Suite ini juga menargetkan environment produksi, bukan build lokal, sehingga tidak menguji jalur database/role yang belum dipisah.</span></p>
                 </div>
                 <div class="cs-actions">
-                    <a class="btn btn--primary" href="https://github.com/hayyanjpg/SQL_Analysis/actions/workflows/qa.yml" target="_blank" rel="noopener">▶ CI RUNS</a>
-                    <a class="btn btn--ghost" href="https://github.com/hayyanjpg/SQL_Analysis/tree/main/tests" target="_blank" rel="noopener">⌘ LIHAT TESTS</a>
-                    <a class="btn btn--ghost" href="https://sql-analysis.vercel.app" target="_blank" rel="noopener">▶ LIVE DEMO</a>
-                    <a class="btn btn--ghost" href="../index.html#automation">← KEMBALI</a>
+                    <a class="btn btn--primary" href="https://github.com/hayyanjpg/SQL_Analysis/actions/workflows/qa.yml" target="_blank" rel="noopener" data-id="▶ CI RUNS" data-en="▶ CI RUNS">▶ CI RUNS</a>
+                    <a class="btn btn--ghost" href="https://github.com/hayyanjpg/SQL_Analysis/tree/main/tests" target="_blank" rel="noopener" data-id="⌘ LIHAT TESTS" data-en="⌘ VIEW TESTS">⌘ LIHAT TESTS</a>
+                    <a class="btn btn--ghost" href="https://sql-analysis.vercel.app" target="_blank" rel="noopener" data-id="▶ LIVE DEMO" data-en="▶ LIVE DEMO">▶ LIVE DEMO</a>
+                    <a class="btn btn--ghost" href="../index.html#automation" data-id="← KEMBALI" data-en="← BACK">← KEMBALI</a>
                 </div>
             </div>
         </section>
